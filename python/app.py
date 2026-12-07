@@ -114,14 +114,26 @@ def create_app(config_name=None):
             <div>
                 <h3 class="text-sm font-bold text-blue-400 uppercase tracking-wider mb-3">1. Détails du signalement</h3>
                 <div class="space-y-4">
-                    <input type="text" id="title" placeholder="Titre de l'alerte" class="w-full py-3 px-4 rounded-xl input-dark text-sm" required>
+                    <select id="title" class="w-full py-3 px-4 rounded-xl input-dark text-sm" required>
+                        <option value="" disabled selected>Titre de l'alerte</option>
+                        <option value="Braquages">Braquages</option>
+                        <option value="Rencontre avec bandes armées">Rencontre avec bandes armées</option>
+                        <option value="Découverte de mine">Découverte de mine</option>
+                        <option value="Découverte corps sans vie">Découverte corps sans vie</option>
+                        <option value="Arraisonnement navire">Arraisonnement navire</option>
+                        <option value="Fraude">Fraude</option>
+                        <option value="Trafique d’immigré">Trafique d’immigré</option>
+                        <option value="Zone minée">Zone minée</option>
+                        <option value="Zone de culture de chanvre">Zone de culture de chanvre</option>
+                        <option value="Zone de coupe de bois">Zone de coupe de bois</option>
+                        <option value="Zone rouge">Zone rouge</option>
+                        <option value="Accident de circulation">Accident de circulation</option>
+                        <option value="Interpellation d’un suspect">Interpellation d’un suspect</option>
+                        <option value="Embuscade">Embuscade</option>
+                        <option value="Attaque à main armée">Attaque à main armée</option>
+                    </select>
                     <div class="grid grid-cols-2 gap-3">
-                        <select id="category" class="w-full p-3 rounded-xl input-dark text-sm">
-                            <option value="Sécurité">Sécurité</option>
-                            <option value="Environnement">Environnement</option>
-                            <option value="Corruption">Corruption</option>
-                            <option value="Santé publique">Santé publique</option>
-                        </select>
+                        <input type="text" id="category" placeholder="Localité" class="w-full p-3 rounded-xl input-dark text-sm" required>
                         <select id="severity" class="w-full p-3 rounded-xl input-dark text-sm">
                             <option value="Faible">Faible</option>
                             <option value="Moyen" selected>Moyen</option>
@@ -171,6 +183,7 @@ def create_app(config_name=None):
         const mediaInput = document.getElementById('mediaInput');
         const mediaStatus = document.getElementById('mediaStatus');
         const mediaIcon = document.getElementById('mediaIcon');
+
         mediaInput.addEventListener('change', (e) => {
             if(e.target.files.length > 0) {
                 mediaStatus.innerText = "Fichier sélectionné : " + e.target.files[0].name;
@@ -200,7 +213,6 @@ def create_app(config_name=None):
                     
                     document.getElementById('latitude').value = lat;
                     document.getElementById('longitude').value = lng;
-                    // Correction du double "style.style" qui causait un bug JavaScript
                     document.getElementById('geoFields').style.display = 'grid';
                     
                     status.innerText = "✓ Position enregistrée.";
